@@ -1,0 +1,41 @@
+.Card-border-style {
+  border: 2px solid #d5d5d5;
+  background-color: #ffffff;
+}
+
+.Card {
+  max-height: 350px;
+  width: 260px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.Card-img {
+  max-height: 100%;
+  max-width: 100%;
+  border-radius: 7px;
+}
+
+.Card-desc {
+  padding: 10px;
+}
+
+.Card-titleBtn {
+  border-radius: 7px;
+  padding-inline: 10px;
+  margin-bottom: 10px;
+}
+
+.Card-titleBtn:hover {
+  background-color: #d5d5d5;
+}
+
+.Card-alert {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  top: calc(60px + 20px);
+  right: 20px;
+  padding: 10px;
+}
