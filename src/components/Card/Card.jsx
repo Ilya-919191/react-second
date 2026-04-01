@@ -1,45 +1,54 @@
 import { useState } from 'react';
-import './Card.css';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Alert from '@mui/material/Alert';
 
-function Card(props) {
+function CardItem(props) {
   const [showAlert, setShowAlert] = useState(false);
-  // useState треба для зберігання стану показу alert і рендерингу у випакду оновлення
-
-  // По хорошому тут можно було б реалізувати context де вже можно краще керувати alerts
-  // та не буде настакування їх як зараз. Або просто прибрати оту одну картку
-  // і цей функціонал перенести у CardList.jsx, але так також, наче, норм
 
   return (
-    <>
-      <nav className='Card Card-border-style'>
-        <img
-          className='Card-img'
-          src={props.src}
+    <Box sx={{ position: 'relative' }}>
+      <Card sx={{ maxWidth: 260, minHeight: 350, borderRadius: 2, border: '2px solid #d5d5d5' }}>
+        <CardMedia
+          component="img"
+          image={props.src}
           alt={props.title}
+          sx={{ height: 140, objectFit: 'cover', borderRadius: 1 }}
         />
-        <p
-          className='Card-desc'
-        >{props.desc}</p>
-        <button
-          className='Card-titleBtn Card-border-style'
-          onClick={() => setShowAlert(true)}
-        >
-          Get title
-        </button>
-      </nav>
-      {showAlert && (
-        <div className='Card-alert Card-border-style'>
-          Title: {props.title}
-          <button
-            className='Card-alert-ok'
-            onClick={() => setShowAlert(false)}
+        <CardContent>
+          <Typography variant="body2" sx={{ mb: 5 }}>
+            {props.desc}
+          </Typography>
+          <Button
+            variant="contained"
+            onClick={() => setShowAlert(true)}
+            sx={{ position: "absolute", bottom: 15, borderRadius: 1 }}
           >
-            Ok
-          </button>
-        </div>
+            Get title
+          </Button>
+        </CardContent>
+      </Card>
+
+      {showAlert && (
+        <Alert
+          severity="info"
+          onClose={() => setShowAlert(false)}
+          sx={{
+            position: 'absolute',
+            top: -10,
+            right: 0,
+            mt: 1,
+          }}
+        >
+          Title: {props.title}
+        </Alert>
       )}
-    </>
+    </Box>
   );
 }
 
-export default Card;
+export default CardItem;

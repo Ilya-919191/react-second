@@ -1,17 +1,21 @@
 import logo from './logo.svg';
-import CardList from './components/CardList/CardList'
-import './App.css';
+import CardList from './components/CardList/CardList';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-      </header>
-      <main className='App-main'>
+    <Box>
+      <AppBar position="static">
+        <Toolbar>
+          <img src={logo} alt="logo" style={{ height: 60 }} />
+        </Toolbar>
+      </AppBar>
+      <Box component="main" sx={{ padding: 4 }}>
         <CardList />
-      </main>
-    </div>
+      </Box>
+    </Box>
   );
 }
 

@@ -1,1 +1,1 @@
-![Preview](public/cards_1.png)
+![Preview](public/Screenshot_1.png)

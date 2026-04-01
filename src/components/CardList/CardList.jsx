@@ -1,28 +1,31 @@
-import { card, cardsData } from '../../data.js'
-import Card from '../Card/Card';
-import './CardList.css';
+import { card, cardsData } from '../../data.js';
+import CardItem from '../Card/Card';
+import Grid from '@mui/material/Grid';
+import Box from '@mui/material/Box';
 
 function CardList() {
   return (
-    <div className='CardList'>
-      <div className='CardList-oneCard'>
-        <Card
-          title={card.title}
-          desc={card.description}
-          src={card.image}
-        />
-      </div>
-      <div className='CardList-allCards'>
-        {cardsData.map((el) => (
-          <Card
-            key={el.id}
-            title={el.title}
-            desc={el.description}
-            src={el.image}
+    <Box sx={{ flexGrow: 2 }}>
+      <Grid container spacing={4} justifyContent="center">
+        <Grid item>
+          <CardItem
+            title={card.title}
+            desc={card.description}
+            src={card.image}
           />
+        </Grid>
+
+        {cardsData.map((el) => (
+          <Grid key={el.id} item>
+            <CardItem
+              title={el.title}
+              desc={el.description}
+              src={el.image}
+            />
+          </Grid>
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Box>
   );
 }
 
